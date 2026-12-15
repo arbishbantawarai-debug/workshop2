@@ -79,7 +79,12 @@
                     throw new Error(`Search failed with status ${response.status}`);
                 }
 
-                const courses = await response.json();
+                const text = await response.text();
+                const jsonText = text
+                    .replace(/^```php\s*/i, '')
+                    .replace(/```\s*$/i, '')
+                    .trim();
+                const courses = JSON.parse(jsonText);
 
                 if (courses.length === 0) {
                     courseResults.innerHTML = '<tr><td colspan="7" class="muted">No courses found.</td></tr>';

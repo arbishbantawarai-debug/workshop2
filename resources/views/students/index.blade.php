@@ -94,7 +94,12 @@
                     throw new Error(`Student load failed with status ${response.status}`);
                 }
 
-                const data = await response.json();
+                const text = await response.text();
+                const jsonText = text
+                    .replace(/^```php\s*/i, '')
+                    .replace(/```\s*$/i, '')
+                    .trim();
+                const data = JSON.parse(jsonText);
                 studentTableBody.innerHTML = renderStudents(data);
                 currentStudentPage = data.current_page;
                 lastStudentPage = data.last_page;
