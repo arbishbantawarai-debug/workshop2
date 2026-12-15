@@ -49,6 +49,8 @@
                 return '<tr><td colspan="5" class="muted">No students found.</td></tr>';
             }
 
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
             return data.students.map(student => `
                 <tr>
                     <td>${student.id}</td>
@@ -59,6 +61,11 @@
                         <div class="actions">
                             <a href="/students/${student.id}">View</a>
                             <a href="/students/${student.id}/edit">Edit</a>
+                            <form action="/students/${student.id}" method="POST" onsubmit="return confirm('Delete this student?')">
+                                <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="button danger">Delete</button>
+                            </form>
                         </div>
                     </td>
                 </tr>
